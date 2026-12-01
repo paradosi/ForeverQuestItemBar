@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- The minimap button now works with addons that gather minimap buttons, such as Leatrix Plus ("Combine addon buttons"), HidingBar or ElvUI, which showed "This is a custom button" in place of its tooltip. It now uses the standard LibDBIcon library, and keeps its place on the minimap
+
 ## v1.3.0
 - **Minimap button**: left-click locks or unlocks the bar, right-click opens the settings, drag it around the edge. Turn it off with *Show the minimap button* in the settings or `/fqib minimap`
 

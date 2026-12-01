@@ -70,7 +70,10 @@ function methods.GetName(self) return self.name end
 function methods.GetID(self) return self.id end
 function methods.SetAttribute(self, k, v) self.attrs[k] = v end
 function methods.GetAttribute(self, k) return self.attrs[k] end
-function methods.CreateTexture(self) return NewWidget("Texture") end
+function methods.CreateTexture(self) local t = NewWidget("Texture"); t.parent = self; return t end
+function methods.CreateAnimationGroup() return NewWidget("AnimationGroup") end  -- LibDBIcon
+function methods.CreateAnimation() return NewWidget("Animation") end
+function methods.GetParent(self) return self.parent end
 function methods.CreateFontString(self) return NewWidget("FontString") end
 function methods.GetThumbTexture(self)
     self.thumb = self.thumb or NewWidget("Texture")
@@ -183,9 +186,12 @@ Settings = {
 ---- Load the addon in TOC order
 
 local ns = {}
+-- the vendored libraries (Libs/) expect these WoW string/table globals
+strmatch = string.match
+if not rawget(_G, "wipe") then wipe = function(t) for k in pairs(t) do t[k] = nil end return t end end
 for line in io.lines("ForeverQuestItemBar.toc") do
     if line:match("%.lua$") then
-        local chunk = assert(loadfile(line))
+        local chunk = assert(loadfile((line:gsub("\\", "/"))))
         chunk("ForeverQuestItemBar", ns)
     end
 end
